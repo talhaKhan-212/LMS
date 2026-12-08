@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <h3>Students</h3>
+        <p>{{ student_count }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Teachers</h3>
+        <p>{{ teacher_count }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Subjects</h3>
+        <p>{{ subject_count }}</p>
+    </div>
+</div>
+{% endblock %}

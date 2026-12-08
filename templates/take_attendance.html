@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block header %}Take Attendance{% endblock %}
+{% block content %}
+<div class="card full-width">
+    <form method="post">
+        <div class="form-row">
+            <label>Date: <input type="date" name="date" value="{{ date }}" required></label>
+            <button type="submit" class="btn btn-primary">Save Attendance</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>
+                        <label><input type="radio" name="status_{{ student.id }}" value="Present" checked>
+                            Present</label>
+                        <label><input type="radio" name="status_{{ student.id }}" value="Absent"> Absent</label>
+                        <label><input type="radio" name="status_{{ student.id }}" value="Late"> Late</label>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+</div>
+{% endblock %}

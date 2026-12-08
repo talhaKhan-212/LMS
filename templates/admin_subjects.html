@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block header %}Manage Subjects{% endblock %}
+{% block content %}
+<div class="split-view">
+    <!-- Create Subject -->
+    <div class="card">
+        <h3>Create Subject</h3>
+        <form method="post">
+            <input type="hidden" name="create_subject" value="1">
+            <label>Name</label>
+            <input type="text" name="name" required>
+            <label>Code</label>
+            <input type="text" name="code" required>
+            <label>Description</label>
+            <textarea name="description"></textarea>
+            <button type="submit" class="btn btn-primary">Add Subject</button>
+        </form>
+    </div>
+    <!-- Assign Teacher -->
+    <div class="card">
+        <h3>Assign Teacher</h3>
+        <form method="post">
+            <input type="hidden" name="assign_teacher" value="1">
+            <label>Subject</label>
+            <select name="subject_id">
+                {% for sub in subjects %}
+                <option value="{{ sub.id }}">{{ sub.name }} ({{ sub.code }})</option>
+                {% endfor %}
+            </select>
+            <label>Teacher</label>
+            <select name="teacher_id">
+                {% for teacher in teachers %}
+                <option value="{{ teacher.id }}">{{ teacher.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-secondary">Assign</button>
+        </form>
+    </div>
+    <!-- Enroll Student -->
+    <div class="card">
+        <h3>Enroll Student</h3>
+        <form method="post">
+            <input type="hidden" name="enroll_student" value="1">
+            <label>Subject</label>
+            <select name="subject_id">
+                {% for sub in subjects %}
+                <option value="{{ sub.id }}">{{ sub.name }} ({{ sub.code }})</option>
+                {% endfor %}
+            </select>
+            <label>Student</label>
+            <select name="student_id">
+                {% for student in students %}
+                <option value="{{ student.id }}">{{ student.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-secondary">Enroll</button>
+        </form>
+    </div>
+</div>
+<div class="card full-width">
+    <h3>Subject List</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Code</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sub in subjects %}
+            <tr>
+                <td>{{ sub.id }}</td>
+                <td>{{ sub.name }}</td>
+                <td>{{ sub.code }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

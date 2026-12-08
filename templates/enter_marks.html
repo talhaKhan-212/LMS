@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block header %}Entering Marks: {{ assessment.title }}{% endblock %}
+{% block content %}
+<div class="card full-width">
+    <form method="post">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Marks (Out of {{ assessment.total_marks }})</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>
+                        <input type="number" step="0.5" name="mark_{{ student.id }}"
+                            value="{{ student.marks_obtained if student.marks_obtained else '' }}"
+                            max="{{ assessment.total_marks }}">
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <button type="submit" class="btn btn-primary">Save Marks</button>
+    </form>
+</div>
+{% endblock %}

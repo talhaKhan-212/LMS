@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block header %}Teacher Dashboard{% endblock %}
+{% block content %}
+<div class="card full-width">
+    <h3>My Subjects</h3>
+    {% if subjects %}
+    <div class="grid-layout">
+        {% for subject in subjects %}
+        <div class="subject-card">
+            <h4>{{ subject.name }}</h4>
+            <p>{{ subject.code }}</p>
+            <div class="actions">
+                <a href="{{ url_for('teacher.attendance', subject_id=subject.id) }}"
+                    class="btn btn-secondary">Attendance</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>You have not been assigned any subjects yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

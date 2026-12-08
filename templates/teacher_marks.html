@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block header %}Marks Management{% endblock %}
+{% block content %}
+<div class="split-view">
+    <div class="card form-section">
+        <h3>Create Assessment</h3>
+        <form method="post">
+            <input type="hidden" name="create_assessment" value="1">
+            <label>Subject</label>
+            <select name="subject_id">
+                {% for sub in subjects %}
+                <option value="{{ sub.id }}">{{ sub.name }}</option>
+                {% endfor %}
+            </select>
+            <label>Title</label>
+            <input type="text" name="title" required placeholder="e.g. Midterm Exam">
+            <label>Type</label>
+            <select name="type">
+                <option value="Quiz">Quiz</option>
+                <option value="Assignment">Assignment</option>
+                <option value="Exam">Exam</option>
+                <option value="Task">Task</option>
+            </select>
+            <label>Total Marks</label>
+            <input type="number" name="total_marks" value="100">
+            <button type="submit" class="btn btn-primary">Create</button>
+        </form>
+    </div>
+    <div class="card list-section">
+        <h3>Recent Assessments</h3>
+        <ul>
+            {% for a in assessments %}
+            <li>
+                <strong>{{ a.title }}</strong> ({{ a.subject_name }} - {{ a.type }})
+                <a href="{{ url_for('teacher.enter_marks', assessment_id=a.id) }}" class="btn btn-sm">Enter Marks</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

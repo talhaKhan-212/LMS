@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block header %}Upload Assignment: {{ subject.name }}{% endblock %}
+{% block content %}
+<div class="card form-section">
+    <form method="post" enctype="multipart/form-data">
+        <label>Select Assessment</label>
+        <select name="assessment_id">
+            {% for a in assessments %}
+            <option value="{{ a.id }}">{{ a.title }} (Due: {{ a.due_date }})</option>
+            {% endfor %}
+        </select>
+        <label>File</label>
+        <input type="file" name="file" required>
+        <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+</div>
+{% endblock %}
